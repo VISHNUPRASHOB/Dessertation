@@ -1,0 +1,18 @@
+{
+    "mode": "mtls",
+    "iterations": 5,
+    "successful": 5,
+    "errors": 0,
+    "latencies": [
+        11.71227399026975,
+        10.685430956073105,
+        20.73313802247867,
+        10.955652047414333,
+        20.120444998610765
+    ],
+    "avg_latency": 14.841388002969325,
+    "min_latency": 10.685430956073105,
+    "max_latency": 20.73313802247867,
+    "avg_throughput_kbps": null,
+    "timestamp": "Thu Apr 16 23:24:41 2026"
+}

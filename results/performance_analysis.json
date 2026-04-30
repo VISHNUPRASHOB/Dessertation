@@ -1,0 +1,41 @@
+{
+    "timestamp": "Fri Apr 24 07:05:43 2026",
+    "iterations": 10,
+    "payload_type": "json",
+    "file_path": null,
+    "devices": 1,
+    "tls": {
+        "average_latency": 1021.2479999999999,
+        "latencies": [
+            1033.66,
+            1019.27,
+            1029.01,
+            1018.75,
+            1017.3,
+            1017.57,
+            1018.09,
+            1029.39,
+            1009.99,
+            1019.45
+        ],
+        "throughput_kbps": null
+    },
+    "mtls": {
+        "average_latency": 1026.5710000000001,
+        "latencies": [
+            1041.74,
+            1013.6,
+            1033.87,
+            1024.14,
+            1024.39,
+            1035.42,
+            1023.02,
+            1023.63,
+            1012.32,
+            1033.58
+        ],
+        "throughput_kbps": null
+    },
+    "overhead_ms": 5.3230000000002065,
+    "overhead_percentage": 0.5212250109669939
+}

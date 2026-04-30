@@ -1,0 +1,16 @@
+INFO:     Started server process [12200]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://0.0.0.0:8443 (Press CTRL+C to quit)
+Starting server in TLS mode...
+INFO:     127.0.0.1:50516 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50519 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50522 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50525 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50528 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50531 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50534 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50537 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50540 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50543 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50546 - "POST /data HTTP/1.1" 200 OK

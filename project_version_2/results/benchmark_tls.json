@@ -1,0 +1,16 @@
+{
+    "mode": "tls",
+    "iterations": 3,
+    "successful": 3,
+    "errors": 0,
+    "latencies": [
+        12.911490979604423,
+        16.304909950122237,
+        6.7754609626717865
+    ],
+    "avg_latency": 11.99728729746615,
+    "min_latency": 6.7754609626717865,
+    "max_latency": 16.304909950122237,
+    "avg_throughput_kbps": null,
+    "timestamp": "Thu Apr 16 23:25:06 2026"
+}

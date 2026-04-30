@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #0B1220;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .node-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .node-label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #root-node {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .connection {
+            fill: none;
+            stroke: #444;
+            stroke-width: 2;
+            stroke-dasharray: 5, 5;
+        }
+
+        .packet {
+            width: 10px;
+            height: 10px;
+            background-color: #38BDF8;
+            border-radius: 50%;
+            position: absolute;
+            display: none;
+            box-shadow: 0 0 10px #38BDF8;
+            z-index: 3;
+        }
+
+        .status-box {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <svg id="svg-canvas">
+            <path id="path-edge-root" class="connection"></path>
+            <path id="path-root-cloud" class="connection"></path>
+            <path id="path-edge-cloud" class="connection"></path>
+        </svg>
+
+        <div class="packet" id="packet"></div>
+
+        <div class="node" id="edge-node">
+            <div class="node-icon">📱</div>
+            <div class="node-label">Edge Node</div>
+        </div>
+
+        <div class="node" id="root-node">
+            <div class="node-icon">🛡️</div>
+            <div class="node-label">Root/Identity</div>
+        </div>
+
+        <div class="node" id="cloud-node">
+            <div class="node-icon">☁️</div>
+            <div class="node-label">Cloud Server</div>
+        </div>
+    </div>
+
+    <div id="mode-badge"
+        style="position: absolute; top: 10px; right: 20px; font-weight: bold; font-size: 20px; color: #666; opacity: 0.5;">
+    </div>
+
+    <div class="status-box" id="status-box">
+        System Ready
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const mode = (urlParams.get('mode') || 'tls').toLowerCase();
+        const accentColor = mode === 'tls' ? '#38BDF8' : '#F59E0B';
+        document.getElementById('packet').style.backgroundColor = accentColor;
+        document.getElementById('packet').style.boxShadow = `0 0 10px ${accentColor}`;
+
+        const badge = document.getElementById('mode-badge');
+        badge.innerText = mode.toUpperCase();
+        badge.style.color = accentColor;
+
+        const nodes = {
+            edge: document.getElementById('edge-node'),
+            root: document.getElementById('root-node'),
+            cloud: document.getElementById('cloud-node')
+        };
+
+        const paths = {
+            edgeRoot: document.getElementById('path-edge-root'),
+            rootCloud: document.getElementById('path-root-cloud'),
+            edgeCloud: document.getElementById('path-edge-cloud')
+        };
+
+        function updatePaths() {
+            const getCoords = (el) => {
+                const rect = el.getBoundingClientRect();
+                return {
+                    x: rect.left + rect.width / 2,
+                    y: rect.top + rect.height / 2
+                };
+            };
+
+            const edge = getCoords(nodes.edge);
+            const root = getCoords(nodes.root);
+            const cloud = getCoords(nodes.cloud);
+
+            paths.edgeRoot.setAttribute('d', `M ${edge.x} ${edge.y} L ${root.x} ${root.y}`);
+            paths.rootCloud.setAttribute('d', `M ${root.x} ${root.y} L ${cloud.x} ${cloud.y}`);
+            paths.edgeCloud.setAttribute('d', `M ${edge.x} ${edge.y} L ${cloud.x} ${cloud.y}`);
+        }
+
+        window.onload = updatePaths;
+        window.onresize = updatePaths;
+
+        function setStatus(msg, type = 'info') {
+            const box = document.getElementById('status-box');
+            box.innerText = msg;
+            box.style.color = type === 'error' ? '#EF4444' : (type === 'success' ? '#22C55E' : 'white');
+        }
+
+        async function animatePacket(from, to, duration = 800) {
+            const packet = document.getElementById('packet');
+            const startNode = nodes[from].getBoundingClientRect();
+            const endNode = nodes[to].getBoundingClientRect();
+
+            const startX = startNode.left + startNode.width / 2 - 5;
+            const startY = startNode.top + startNode.height / 2 - 5;
+            const endX = endNode.left + endNode.width / 2 - 5;
+            const endY = endNode.top + endNode.height / 2 - 5;
+
+            packet.style.display = 'block';
+
+            return new Promise(resolve => {
+                let start = null;
+                function step(timestamp) {
+                    if (!start) start = timestamp;
+                    const progress = Math.min((timestamp - start) / duration, 1);
+                    packet.style.left = startX + (endX - startX) * progress + 'px';
+                    packet.style.top = startY + (endY - startY) * progress + 'px';
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        packet.style.display = 'none';
+                        resolve();
+                    }
+                }
+                window.requestAnimationFrame(step);
+            });
+        }
+
+        async function runHandshake() {
+            setStatus("Starting Handshake...");
+            await animatePacket('edge', 'root');
+            await animatePacket('root', 'edge');
+            await animatePacket('cloud', 'root');
+            await animatePacket('root', 'cloud');
+            setStatus("Handshake Complete", "success");
+        }
+
+        let isTransferring = false;
+        async function startTransfer() {
+            if (isTransferring) return;
+            isTransferring = true;
+            setStatus("Transferring Data...");
+            while (isTransferring) {
+                await animatePacket('edge', 'cloud', 500);
+                if (!isTransferring) break;
+                await animatePacket('cloud', 'edge', 500);
+            }
+        }
+
+        function stopAnimation() {
+            isTransferring = false;
+            document.getElementById('packet').style.display = 'none';
+        }
+
+        function resetNodes() {
+            stopAnimation();
+            setStatus("System Ready");
+        }
+
+        // Bridge exposure
+        window.runHandshake = runHandshake;
+        window.startTransfer = startTransfer;
+        window.stopAnimation = stopAnimation;
+        window.resetNodes = resetNodes;
+        window.setStatus = setStatus;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+INFO:     Started server process [15560]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://0.0.0.0:8443 (Press CTRL+C to quit)
+Starting server in MTLS mode...
+INFO:     127.0.0.1:50550 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50554 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50557 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50560 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50563 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50566 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50569 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50572 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50575 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50589 - "POST /data HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50595 - "POST /data HTTP/1.1" 200 OK

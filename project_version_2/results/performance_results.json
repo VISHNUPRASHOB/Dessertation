@@ -1,0 +1,10 @@
+{
+    "tls": {
+        "latencies": [],
+        "avg": 0
+    },
+    "mtls": {
+        "latencies": [],
+        "avg": 0
+    }
+}
